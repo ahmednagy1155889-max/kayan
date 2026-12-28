@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 96" width="480" height="96" role="img" aria-label="KAYAN">
+  <g fill="none" stroke="#ffffff">
+    <rect x="12.25" y="16.25" width="63.5" height="63.5" rx="15" stroke-width="2.5"/>
+    <path d="M30 32V64M50 32L34 48L50 64" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
+  <text x="98" y="66" fill="#ffffff" font-family="Cairo, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="46" letter-spacing="4">KAYAN</text>
+</svg>
