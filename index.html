@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f3">
-<title>KAYAN — Everyday essentials</title>
-<meta name="description" content="KAYAN — everyday essentials, cut clean and made in small runs.">
-<meta property="og:title" content="KAYAN">
-<meta property="og:description" content="Everyday essentials, cut clean.">
-<meta property="og:image" content="assets/hero.jpg">
+<title>AHMED — Menswear, made in small runs</title>
+<meta name="description" content="AHMED — menswear cut clean and made in small runs. Heavy jersey, cotton shirting, outerwear and tailoring.">
+<meta property="og:title" content="AHMED">
+<meta property="og:description" content="Menswear, made in small runs.">
+<meta property="og:image" content="assets/og-image.png">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,92 +22,182 @@
 <div class="contours" id="contours" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="#top" aria-label="Home">
+  <a class="brand" href="#top" aria-label="AHMED — home">
     <span class="mark" data-logo aria-hidden="true"></span>
-    <span class="brand-word" data-brand>KAYAN</span>
+    <span class="brand-word" data-brand>AHMED</span>
   </a>
   <nav class="top-nav" aria-label="Sections">
     <a href="#collection">Collection</a>
     <a href="#lookbook">Lookbook</a>
-    <a href="#about">About</a>
+    <a href="#craft">Craft</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="top-actions">
-    <a class="pill pill-dark pill-sm" href="#collection">Shop</a>
+    <a class="btn btn-dark btn-sm" href="#collection"><span>Shop</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
   </div>
 </header>
 
 <main id="top">
 
   <section class="hero">
-    <div class="hero-stage">
-      <h1 class="name"><span class="mask"><span class="l1" data-brand>KAYAN</span></span></h1>
-      <figure class="hero-media"><img src="assets/hero.jpg" alt="KAYAN — Studio 01" fetchpriority="high"></figure>
-    </div>
+    <span class="intro-line" aria-hidden="true"></span>
 
-    <div class="hero-foot">
-      <p class="tagline" data-tagline>Everyday essentials, cut clean.</p>
-      <div class="hero-cta">
-        <a class="pill pill-dark" href="#collection">Explore the collection</a>
-        <a class="pill pill-ghost" href="#lookbook">Lookbook</a>
+    <h1 class="name" aria-label="AHMED"><span class="ch"><span>A</span></span><span class="ch"><span>H</span></span><span class="ch"><span>M</span></span><span class="ch"><span>E</span></span><span class="ch"><span>D</span></span></h1>
+
+    <div class="hero-body">
+      <div class="hero-copy">
+        <p class="tagline" data-tagline>Menswear, made in small runs.</p>
+        <p class="hero-note">Six pieces. Restocked, not reinvented.</p>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="#collection"><span>Explore the collection</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+          <a class="btn btn-line" href="#lookbook"><span>Lookbook</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+        </div>
       </div>
+
+      <figure class="hero-media">
+        <img src="assets/hero.jpg" alt="Model in a cream overshirt and tan overcoat, studio portrait" fetchpriority="high" width="1200" height="1500">
+      </figure>
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Made to last · Small runs · Menswear · Made to last · Small runs · Menswear ·</span>
+      <span>Made to last · Small runs · Menswear · Made to last · Small runs · Menswear ·</span>
+    </div>
+  </div>
+
   <section id="collection" class="sec">
     <div class="sec-head">
-      <span class="sec-num">01</span>
+      <span class="sec-num">01 — Collection</span>
       <h2>The collection</h2>
-      <p>Six pieces to start with.</p>
+      <p>Six pieces, cut from natural fibres and kept in the line for as long as they earn their place.</p>
     </div>
-    <div class="grid" id="grid"></div>
+
+    <div class="grid">
+
+      <a class="card reveal" href="#collection">
+        <span class="card-media">
+          <img src="assets/product-tee.jpg" alt="Heavy white cotton t-shirt worn with black trousers" loading="lazy" width="900" height="1125">
+          <span class="card-view">View</span>
+        </span>
+        <span class="card-info"><span class="card-name">The Heavy Tee</span><span class="card-price">$68</span></span>
+        <span class="card-cat">Essentials</span>
+      </a>
+
+      <a class="card reveal" href="#collection">
+        <span class="card-media">
+          <img src="assets/product-shirt.jpg" alt="Cotton shirt worn with pleated black trousers" loading="lazy" width="900" height="1125">
+          <span class="card-view">View</span>
+        </span>
+        <span class="card-info"><span class="card-name">Cotton Shirt</span><span class="card-price">$120</span></span>
+        <span class="card-cat">Shirting</span>
+      </a>
+
+      <a class="card reveal" href="#collection">
+        <span class="card-media">
+          <img src="assets/product-coat.jpg" alt="Camel wool overcoat over a brown roll neck" loading="lazy" width="900" height="1125">
+          <span class="card-view">View</span>
+        </span>
+        <span class="card-info"><span class="card-name">Camel Overcoat</span><span class="card-price">$260</span></span>
+        <span class="card-cat">Outerwear</span>
+      </a>
+
+      <a class="card reveal" href="#collection">
+        <span class="card-media">
+          <img src="assets/product-jacket.jpg" alt="Black leather jacket worn over a roll neck" loading="lazy" width="900" height="1125">
+          <span class="card-view">View</span>
+        </span>
+        <span class="card-info"><span class="card-name">Leather Jacket</span><span class="card-price">$320</span></span>
+        <span class="card-cat">Outerwear</span>
+      </a>
+
+      <a class="card reveal" href="#collection">
+        <span class="card-media">
+          <img src="assets/product-trouser.jpg" alt="Black pleated trousers folded on a white surface" loading="lazy" width="900" height="1125">
+          <span class="card-view">View</span>
+        </span>
+        <span class="card-info"><span class="card-name">Pleated Trouser</span><span class="card-price">$130</span></span>
+        <span class="card-cat">Tailoring</span>
+      </a>
+
+      <a class="card reveal" href="#collection">
+        <span class="card-media">
+          <img src="assets/product-tee2.jpg" alt="Lightweight white t-shirt seen from the back" loading="lazy" width="900" height="1125">
+          <span class="card-view">View</span>
+        </span>
+        <span class="card-info"><span class="card-name">Lightweight Tee</span><span class="card-price">$54</span></span>
+        <span class="card-cat">Essentials</span>
+      </a>
+
+    </div>
   </section>
 
   <section id="lookbook" class="sec">
     <div class="sec-head">
-      <span class="sec-num">02</span>
-      <h2>Lookbook</h2>
-      <p>Studio 01, shot in one afternoon.</p>
+      <span class="sec-num">02 — Lookbook</span>
+      <h2>Studio 01</h2>
+      <p>One afternoon, one light, four looks.</p>
     </div>
+
     <div class="lookbook">
-      <figure class="lb lb-tall reveal"><span class="ph ph-45"><img src="assets/look-02.jpg" alt="Studio 01 portrait" loading="lazy"></span></figure>
-      <figure class="lb lb-tall reveal"><span class="ph ph-45"><img src="assets/look-04.jpg" alt="Studio 01 portrait" loading="lazy"></span></figure>
-      <figure class="lb lb-wide reveal"><span class="ph ph-32"><img src="assets/look-01.jpg" alt="Studio 01 lookbook" loading="lazy"></span></figure>
+      <figure class="lb reveal"><img src="assets/look-01.jpg" alt="Black and white studio portrait, blazer worn open" loading="lazy" width="1000" height="1250"></figure>
+      <figure class="lb reveal"><img src="assets/look-02.jpg" alt="Black suit with a white shirt on a city street" loading="lazy" width="1000" height="1250"></figure>
+      <figure class="lb reveal"><img src="assets/look-03.jpg" alt="White shirt and pleated trousers, walking" loading="lazy" width="1000" height="1250"></figure>
+      <figure class="lb reveal"><img src="assets/look-04.jpg" alt="Back view, dark jacket and stone trousers against a curved wall" loading="lazy" width="1000" height="1250"></figure>
     </div>
   </section>
 
-  <section id="about" class="sec about">
+  <section id="craft" class="sec">
     <div class="sec-head">
-      <span class="sec-num">03</span>
-      <h2>About</h2>
+      <span class="sec-num">03 — Craft</span>
+      <h2>How it is made</h2>
     </div>
-    <div class="about-body">
-      <p>A small line of everyday pieces, made in short runs and kept in the collection for as long as they earn their place.</p>
-      <p>Natural fibres, honest construction, no seasonal noise. If a piece cannot be repaired, it does not get made.</p>
+
+    <div class="craft-body">
+      <div class="craft-copy">
+        <p>A small line of everyday pieces, cut in short runs and kept in the collection for as long as they earn their place.</p>
+        <p>Natural fibres, honest construction, no seasonal noise. If a piece cannot be repaired, it does not get made.</p>
+        <ul class="facts">
+          <li><span>Fibres</span><span>Cotton, wool, leather</span></li>
+          <li><span>Runs</span><span>40–120 pieces</span></li>
+          <li><span>Repairs</span><span>Free, first two years</span></li>
+          <li><span>Seasons</span><span>None</span></li>
+        </ul>
+      </div>
+      <div class="craft-media">
+        <figure class="reveal"><img src="assets/detail-nylon.jpg" alt="Close-up of a matte nylon jacket shoulder" loading="lazy" width="800" height="800"></figure>
+        <figure class="reveal"><img src="assets/detail-shoe.jpg" alt="Black leather loafers on concrete" loading="lazy" width="800" height="800"></figure>
+      </div>
     </div>
   </section>
 
   <section id="contact" class="sec contact">
-    <h2>Say hello.</h2>
-    <p>Stockists, press, sizing, or a note about an order — write to us and a person answers.</p>
-    <div class="contact-cta">
-      <a class="pill pill-dark" href="mailto:hello@kayan.example" data-email>hello@kayan.example</a>
-      <a class="link-quiet" href="#" aria-label="Instagram">Instagram</a>
+    <div class="sec-head">
+      <span class="sec-num">04 — Contact</span>
+      <h2>Say hello.</h2>
+      <p>Stockists, press, sizing, or a note about an order — write to us and a person answers.</p>
     </div>
 
-    <form class="news" id="news" novalidate>
-      <label class="news-label" for="news-email">Newsletter — one note when there is something to say.</label>
-      <div class="news-row">
-        <input class="news-input" id="news-email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
-        <button class="pill pill-dark" type="submit">Subscribe</button>
-      </div>
-      <p class="news-note" id="news-note" role="status"></p>
-    </form>
+    <svg class="contact-seal" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="1.25" y="1.25" width="61.5" height="61.5" rx="15" stroke="currentColor" stroke-width="1.4"/><path d="M18 49 32 15 46 49M22.7 37.5h18.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+    <div class="contact-body">
+      <a class="btn btn-dark" href="mailto:hello@ahmed.example" data-email><span data-email-text>hello@ahmed.example</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+
+      <form class="news" id="news" novalidate>
+        <label class="news-label" for="news-email">Newsletter — one note when there is something to say.</label>
+        <div class="news-row">
+          <input class="news-input" id="news-email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn btn-line" type="submit"><span>Subscribe</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
+        </div>
+        <p class="news-note" id="news-note" role="status"></p>
+      </form>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
-  <span>© <span id="year">2026</span> <span data-brand>KAYAN</span></span>
+  <span class="foot-brand"><span class="mark mark-sm" data-logo aria-hidden="true"></span><span data-brand>AHMED</span></span>
+  <span>© <span id="year">2026</span> <span data-brand>AHMED</span></span>
   <span class="foot-note">Made in small runs.</span>
 </footer>
 

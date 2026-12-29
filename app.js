@@ -5,15 +5,14 @@
      BRAND — change these lines only.
      ============================================================ */
   const SITE = {
-    brand: 'KAYAN',
-    // three options, pick with tagline: 0 | 1 | 2  (or ?tagline=1 in the URL)
+    brand: 'AHMED',            // ← the one variable: 'AHMED' or 'A. NAGY'
     taglines: [
-      'Everyday essentials, cut clean.',
-      'Built to be worn, not saved.',
-      'Fewer pieces, made better.',
+      'Menswear, made in small runs.',
+      'Cut clean. Built to be worn.',
+      'Fewer pieces, made properly.',
     ],
-    tagline: 0,
-    email: 'hello@kayan.example',
+    tagline: 0,                 // 0 | 1 | 2  (or ?tagline=1 in the URL)
+    email: 'hello@ahmed.example',
   };
   /* ============================================================ */
 
@@ -25,25 +24,24 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- logo mark (geometric N) ---------- */
+  /* ---------- monogram A ---------- */
   const LOGO = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="15" stroke="currentColor" stroke-width="2.5"/>
-    <path d="M21 15V49M43 15L25 32L43 49" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M18 49 32 15 46 49M22.7 37.5h18.6" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
   </svg>`;
   $$('[data-logo]').forEach(el => { el.innerHTML = LOGO; });
 
-  /* ---------- brand text everywhere ---------- */
+  /* ---------- brand + tagline text ---------- */
   $$('[data-brand]').forEach(el => { el.textContent = BRAND; });
   $$('[data-tagline]').forEach(el => { el.textContent = TAGLINE; });
-  $$('[data-email]').forEach(el => {
-    el.textContent = SITE.email;
-    el.setAttribute('href', 'mailto:' + SITE.email);
-  });
+  $$('[data-email]').forEach(el => { el.setAttribute('href', 'mailto:' + SITE.email); });
+  $$('[data-email-text]').forEach(el => { el.textContent = SITE.email; });
   document.title = BRAND + ' — ' + TAGLINE.replace(/\.$/, '');
 
-  /* ---------- contour background (generated, no images) ---------- */
+  /* ---------- contour field ---------- */
   function contours() {
     const host = $('#contours');
+    if (!host) return;
     const cx = 500, cy = 500, rings = 26;
     let d = '';
     for (let r = 0; r < rings; r++) {
@@ -62,94 +60,56 @@
     host.innerHTML = `<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><path d="${d}"/></svg>`;
   }
 
-  /* ---------- fit the wordmark inside the frame ---------- */
+  /* ---------- fit the wordmark to the frame ---------- */
   const nameEl = $('.name');
-  const nameCtx = document.createElement('canvas').getContext('2d');
+  const measure = document.createElement('canvas').getContext('2d');
   function fitName() {
     if (!nameEl) return;
-    const vw = document.documentElement.clientWidth;
-    const stage = nameEl.parentElement;
+    const word = BRAND.replace(/\s+/g, ' ');
     const REF = 200;
-    nameCtx.font = '900 ' + REF + 'px Cairo, system-ui, -apple-system, "Segoe UI", sans-serif';
-    let ink = 0;
-    $$('.l1, .l2', nameEl).forEach(el => {
-      const txt = el.textContent.trim(); if (!txt) return;
-      const m = nameCtx.measureText(txt);
-      const w = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) || m.width;
-      ink = Math.max(ink, w, m.width);
-    });
+    measure.font = '900 ' + REF + 'px Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+    const m = measure.measureText(word);
+    const ink = Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight || 0, m.width);
     if (!ink) return;
-    const availW = Math.min(vw * 0.84, stage.clientWidth) * 0.985;
-    const availH = Math.min(window.innerHeight * (vw < 560 ? 0.5 : 0.52), 560);
-    const lines = $$('.l1, .l2', nameEl).filter(el => el.textContent.trim()).length || 1;
-    const byW = REF * availW / ink;
-    const byH = availH / lines / 1.04;
-    const size = Math.max(24, Math.min(byW, byH, 300));
-    nameEl.style.maxWidth = Math.round(availW) + 'px';
-    nameEl.style.marginInline = 'auto';
+    const heroPad = parseFloat(getComputedStyle(nameEl.parentElement).paddingLeft) || 0;
+    const frame = nameEl.parentElement.clientWidth - heroPad * 2;
+    const availW = Math.min(frame, nameEl.parentElement.getBoundingClientRect().width) * 0.995;
+    const vh = window.innerHeight;
+    const availH = Math.min(vh * (window.innerWidth < 620 ? 0.17 : 0.36), 420);
+    const byW = (REF * availW) / ink;
+    const byH = availH / 0.86;
+    const size = Math.max(38, Math.min(byW, byH));
     nameEl.style.fontSize = size.toFixed(1) + 'px';
   }
   let fitRaf = 0;
   addEventListener('resize', () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitName); }, { passive: true });
-  addEventListener('orientationchange', () => setTimeout(fitName, 120));
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(fitName);
+  addEventListener('orientationchange', () => setTimeout(fitName, 140));
+  if (document.fonts) {
+    if (document.fonts.ready) document.fonts.ready.then(fitName);
     if (document.fonts.load) document.fonts.load('900 200px Inter').then(fitName).catch(() => {});
   }
 
-  /* ---------- collection ---------- */
-  const pieces = [
-    { name: 'The Heavy Tee', cat: 'Essentials', price: '$68', img: 'assets/product-tee.jpg' },
-    { name: 'Wool Overcoat', cat: 'Outerwear', price: '$240', img: 'assets/product-overcoat.jpg' },
-    { name: 'Cotton Trench', cat: 'Outerwear', price: '$210', img: 'assets/product-trench.jpg' },
-    { name: 'Linen Trouser', cat: 'Tailoring', price: '$120', img: 'assets/product-trouser.jpg' },
-    { name: 'Knit Crew', cat: 'Knitwear', price: '$145', img: 'assets/product-knit.jpg' },
-    { name: 'Canvas Tote', cat: 'Accessories', price: '$60', img: 'assets/product-tote.jpg' },
-  ];
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $('#grid').innerHTML = pieces.map((p, i) => `
-    <a class="product reveal" href="#collection" style="transition-delay:${Math.min(i, 5) * 45}ms">
-      <span class="ph ph-45"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></span>
-      <span class="p-meta"><span class="p-name">${esc(p.name)}</span><span class="p-price">${esc(p.price)}</span></span>
-      <span class="p-cat">${esc(p.cat)}</span>
-    </a>`).join('');
-
   /* ---------- reveal on scroll ---------- */
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: .1 });
-  $$('.reveal').forEach(el => io.observe(el));
-
-  /* ---------- cube follows the pointer ---------- */
-  const mini = $('#mini3d'), cube = $('#cube');
-  if (mini && cube && !reduce) {
-    let rx = 0, ry = 0, trx = 0, try_ = 0, raf = 0;
-    const tick = () => {
-      rx += (trx - rx) * .08; ry += (try_ - ry) * .08;
-      cube.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      if (Math.abs(trx - rx) > .1 || Math.abs(try_ - ry) > .1) raf = requestAnimationFrame(tick);
-    };
-    addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
-      const r = mini.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-      const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-      trx = -dy * 26; try_ = dx * 26;
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    mini.addEventListener('pointerenter', () => { cube.style.animationPlayState = 'paused'; });
-    mini.addEventListener('pointerleave', () => { cube.style.animationPlayState = 'running'; });
-  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  $$('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = Math.min(i % 6, 5) * 55 + 'ms';
+    io.observe(el);
+  });
 
   /* ---------- newsletter (opens the mail app — no backend) ---------- */
   const news = $('#news'), note = $('#news-note');
   if (news) {
     news.addEventListener('submit', e => {
       e.preventDefault();
-      const email = $('#news-email').value.trim();
+      const input = $('#news-email');
+      const email = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         note.textContent = 'That email does not look right.';
-        $('#news-email').focus();
+        input.focus();
         return;
       }
       note.textContent = 'Opening your mail app to finish the sign-up.';
@@ -159,15 +119,10 @@
 
   /* ---------- nav border on scroll ---------- */
   const top = $('.top');
-  const onScroll = () => top.classList.toggle('scrolled', scrollY > 16);
+  const onScroll = () => { if (top) top.classList.toggle('scrolled', scrollY > 16); };
   addEventListener('scroll', onScroll, { passive: true });
 
-  /* ---------- boot ---------- */
-  contours();
-  fitName();
-  $('#year').textContent = new Date().getFullYear();
-  onScroll();
-
+  /* ---------- smooth anchors ---------- */
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
     if (!id || id.length < 2) return;
@@ -177,4 +132,11 @@
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', id);
   }));
+
+  /* ---------- boot ---------- */
+  contours();
+  fitName();
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+  onScroll();
 })();
